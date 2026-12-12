@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010611-BE44-OddPowersOfSingleOrbitSkeletonsHaveIntervalLengthSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "In the reduced multiplicative monoid $S^\\sharp$ of nonempty spectral duality skeletons, let $O(r)$, for $r\\ge 0$, denote the skeleton with one two-site orbit of ratio $r$ and no fixed points. Let $\\mathsf L(E)$ be the set of numbers of atoms occurring in factorizations of $E$. For every real $t>0$ and every integer $j\\ge 1$, is\n$$\\mathsf L\\!\\left(O(t/2)^{2j+1}\\right)=\\{2,3,\\ldots,2j+1\\}$$\nin the full monoid $S^\\sharp$?",
+          "title": "Factorization lengths of odd powers of a single-orbit skeleton",
+          "value": "Determines the exact set of atomic factorization lengths for every odd power in the stated family of single-orbit skeletons."
+        },
+        "zh": {
+          "statement": "在非空谱对偶骨架的约化乘法幺半群 $S^\\sharp$ 中，对 $r\\ge 0$，令 $O(r)$ 表示恰有一个比值为 $r$ 的二点轨道且没有不动点的骨架。令 $\\mathsf L(E)$ 表示 $E$ 的原子分解长度集，其中长度是分解中原子因子的个数。对每个正实数 $t>0$ 和每个整数 $j\\ge 1$，在整个幺半群 $S^\\sharp$ 中，下式是否成立？\n$$\\mathsf L\\!\\left(O(t/2)^{2j+1}\\right)=\\{2,3,\\ldots,2j+1\\}$$",
+          "title": "单轨道骨架奇数次幂的原子分解长度集",
+          "value": "确定这族单轨道骨架的每个所问奇数次幂的全部原子分解长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan Antonio Vega Coso"
+        ],
+        "locator": "Section Seven, item four, first question, page thirty-three.",
+        "path": "README.md",
+        "prior_credit": "Juan Antonio Vega Coso posed the question and established the two endpoint lengths in Theorem Four dot Eighteen. Remark Four dot Twenty reports computations for the first three positive indices. Combining one of the theorem’s irreducible skeletons with copies of the orbit gives each even length. Including a second irreducible from the theorem gives each odd length below the upper endpoint.",
+        "revision": "01aa2374267c7fda8e26bf914844a7544ccc2d25",
+        "sha256": "46b7bd66f830b70561b43ecce87f4e8287b18e19d26272096bbad37f1f3f34f6"
+      },
+      "state": "preparing",
+      "target_digest": "ea3b6a1c6e3316ebc9869c478f0d9261a21277c3751fb6b85e9f618ea085b938"
+    }
+  }
 }
