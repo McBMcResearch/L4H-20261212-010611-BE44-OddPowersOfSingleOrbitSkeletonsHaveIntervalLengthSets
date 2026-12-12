@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The reduced monoid consists of pairs $(P,f)$, where $P=\\sum_{r\\in\\mathbb R}c_r x^r$ is a nonzero finitely supported sum with $c_r\\in\\mathbb N$ and $c_r=c_{-r}$ for all $r\\in\\mathbb R$. The number of fixed points satisfies $f\\in\\mathbb N$, $f\\le c_0$ and $f\\equiv c_0\\pmod{2}$. Multiplication is $(P,f)(Q,g)=(PQ,fg)$, with $x^r x^s=x^{r+s}$ in the formal sums.",
+      "id": "monoid-carrier-and-product",
+      "lean_fragment": ": AddMonoidAlgebra ℕ ℝ × ℕ → Prop := fun a =>\n    a.1 ≠ 0 ∧\n    (∀ r : ℝ, a.1.coeff r = a.1.coeff (-r)) ∧\n    a.2 ≤ a.1.coeff 0 ∧\n    a.2 % 2 = a.1.coeff 0 % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The only unit is $(1,1)$. An atom is a nonunit for which every decomposition into two elements of $S^\\sharp$ has a unit factor.",
+      "id": "unit-and-atoms",
+      "lean_fragment": ": AddMonoidAlgebra ℕ ℝ × ℕ → Prop := fun a =>\n    admissible a ∧ a ≠ 1 ∧\n    (∀ b c : AddMonoidAlgebra ℕ ℝ × ℕ,\n      admissible b → admissible c → b * c = a → b = 1 ∨ c = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the reduced multiplicative monoid $S^\\sharp$ of nonempty spectral duality skeletons, let $O(r)$, for $r\\ge 0$, denote the skeleton with one two-site orbit of ratio $r$ and no fixed points. Let $\\mathsf L(E)$ be the set of numbers of atoms occurring in factorizations of $E$. For every real $t>0$ and every integer $j\\ge 1$, is\n$$\\mathsf L\\!\\left(O(t/2)^{2j+1}\\right)=\\{2,3,\\ldots,2j+1\\}$$\nin the full monoid $S^\\sharp$?",
+      "id": "orbit-and-quantified-power",
+      "lean_fragment": "∀ (t : ℝ), 0 < t →\n    ∀ (j : ℕ), 1 ≤ j →\n      let half := t / 2\n      let orbit : AddMonoidAlgebra ℕ ℝ × ℕ :=\n        (AddMonoidAlgebra.single half 1 + AddMonoidAlgebra.single (-half) 1, 0)\n      ∀ length : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathsf L(E)$ be the set of numbers of atoms occurring in factorizations of $E$.",
+      "id": "factorization-length",
+      "lean_fragment": "(∃ factors : List (AddMonoidAlgebra ℕ ℝ × ℕ),\n          (∀ a ∈ factors, atom a) ∧\n          factors.prod = orbit ^ (2 * j + 1) ∧ factors.length = length)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathsf L\\!\\left(O(t/2)^{2j+1}\\right)=\\{2,3,\\ldots,2j+1\\}$$",
+      "id": "exact-inclusive-interval",
+      "lean_fragment": "factors.prod = orbit ^ (2 * j + 1) ∧ factors.length = length) ↔\n        2 ≤ length ∧ length ≤ 2 * j + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-01aa2374267c7fda8e26bf914844a7544ccc2d25",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses exact length membership in both directions for every positive real scale and positive integer index. Its witnesses are finite lists of atoms in the full reduced monoid.",
+      "credit": "Juan Antonio Vega Coso posed the first question in item four of Section Seven. His Theorem Four dot Eighteen gives the atom identity and the endpoint lengths after specialization. Remark Four dot Twenty records the first three positive cases. The implementation handoff records the deduction for intermediate lengths from his identity.",
+      "motivation": "The smallest and largest factorization lengths alone leave open which intermediate lengths occur. This question asks for the entire length set of each indicated odd power in the reduced skeleton monoid.",
+      "statement": "In the reduced multiplicative monoid $S^\\sharp$ of nonempty spectral duality skeletons, let $O(r)$, for $r\\ge 0$, denote the skeleton with one two-site orbit of ratio $r$ and no fixed points. Let $\\mathsf L(E)$ be the set of numbers of atoms occurring in factorizations of $E$. For every real $t>0$ and every integer $j\\ge 1$, is\n$$\\mathsf L\\!\\left(O(t/2)^{2j+1}\\right)=\\{2,3,\\ldots,2j+1\\}$$\nin the full monoid $S^\\sharp$?",
+      "title": "Factorization lengths of odd powers of a single-orbit skeleton"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个正实数尺度和正整数指标给出双向长度判据。长度存在性的见证是整个约化幺半群中的有限原子列表。",
+      "credit": "Juan Antonio Vega Coso 在第七节第四项第一问提出该问题。其定理四点十八在指定参数下给出所需原子恒等式与端点长度。评注四点二十记录前三个正指标的计算。实现交接记录了由该恒等式得到中间长度的书面推导。",
+      "motivation": "最短与最长分解长度只确定两个端点。原问题追问这族单轨道骨架的奇数次幂是否实现端点之间的每个整数长度。",
+      "statement": "在非空谱对偶骨架的约化乘法幺半群 $S^\\sharp$ 中，对 $r\\ge 0$，令 $O(r)$ 表示恰有一个比值为 $r$ 的二点轨道且没有不动点的骨架。令 $\\mathsf L(E)$ 表示 $E$ 的原子分解长度集，其中长度是分解中原子因子的个数。对每个正实数 $t>0$ 和每个整数 $j\\ge 1$，在整个幺半群 $S^\\sharp$ 中，下式是否成立？\n$$\\mathsf L\\!\\left(O(t/2)^{2j+1}\\right)=\\{2,3,\\ldots,2j+1\\}$$",
+      "title": "单轨道骨架奇数次幂的原子分解长度集"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010611-BE44-OddPowersOfSingleOrbitSkeletonsHaveIntervalLengthSets",
+  "review_scope": {
+    "boundary_cases": "Index one is included and gives lengths two and three. Ratio zero belongs to the general orbit notation. The target scale excludes zero, and the length equivalence treats zero and one as outside the interval.",
+    "correspondence": {
+      "conclusion": "There is an atomic list of a length exactly when that natural length lies between the two endpoints inclusively.",
+      "correspondence": "The monoid algebra encodes finite real-exponent sums and their convolution. The Lean factor list and its product encode length membership, and the equivalence encodes equality of the length sets.",
+      "definitions": "The nonempty reduced skeletons are the admissible symmetric formal sums paired with fixed-point counts, with componentwise product and the single reduced unit.",
+      "hypotheses": "The scale is a positive real and the index a positive integer. Factorization takes place in the full reduced monoid.",
+      "reviewer": "site-review-xh--IC2jMXgxTyxC3UaWGDUxq7eWh11P70mXVOg6ce4",
+      "scope": "The reviewed statement is the first question only. The questions about interval length sets for all elements and finiteness of the distance set have separate quantified conclusions.",
+      "source_statement": "The first question of Section Seven, item four, asks for the full interval from two to twice the index plus one for odd powers of a single-orbit skeleton at half the positive scale."
+    },
+    "dependencies": "The correspondence uses Definitions in Section Two and the factorization convention of Section Four. The existing written argument uses Theorem Four dot Eighteen and Proposition Four dot One. The Lean target itself imports Mathlib.",
+    "domains": "Real exponents and scales, natural coefficients and fixed-point counts, positive natural indices, and natural candidate lengths match the source domains.",
+    "nonvacuity": "Both parameter domains are inhabited. Each allowed orbit is an atom, and the list consisting only of that orbit attains the upper endpoint.",
+    "preparer": "site-publication-01aa2374267c7fda8e26bf914844a7544ccc2d25",
+    "reviewer": "site-review-xh--IC2jMXgxTyxC3UaWGDUxq7eWh11P70mXVOg6ce4",
+    "source_sha256": "46b7bd66f830b70561b43ecce87f4e8287b18e19d26272096bbad37f1f3f34f6",
+    "target_digest": "ea3b6a1c6e3316ebc9869c478f0d9261a21277c3751fb6b85e9f618ea085b938"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Antonio Vega Coso"
+    ],
+    "locator": "Section Seven, item four, first question, page thirty-three.",
+    "path": "README.md",
+    "prior_credit": "Juan Antonio Vega Coso posed the question and established the two endpoint lengths in Theorem Four dot Eighteen. Remark Four dot Twenty reports computations for the first three positive indices. Combining one of the theorem’s irreducible skeletons with copies of the orbit gives each even length. Including a second irreducible from the theorem gives each odd length below the upper endpoint.",
+    "revision": "01aa2374267c7fda8e26bf914844a7544ccc2d25",
+    "sha256": "46b7bd66f830b70561b43ecce87f4e8287b18e19d26272096bbad37f1f3f34f6"
+  },
+  "source_digest": "46b7bd66f830b70561b43ecce87f4e8287b18e19d26272096bbad37f1f3f34f6",
+  "sources": {
+    "README.md": {
+      "sha256": "46b7bd66f830b70561b43ecce87f4e8287b18e19d26272096bbad37f1f3f34f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let admissible : AddMonoidAlgebra ℕ ℝ × ℕ → Prop := fun a =>\n    a.1 ≠ 0 ∧\n    (∀ r : ℝ, a.1.coeff r = a.1.coeff (-r)) ∧\n    a.2 ≤ a.1.coeff 0 ∧\n    a.2 % 2 = a.1.coeff 0 % 2\n  let atom : AddMonoidAlgebra ℕ ℝ × ℕ → Prop := fun a =>\n    admissible a ∧ a ≠ 1 ∧\n    (∀ b c : AddMonoidAlgebra ℕ ℝ × ℕ,\n      admissible b → admissible c → b * c = a → b = 1 ∨ c = 1)\n  ∀ (t : ℝ), 0 < t →\n    ∀ (j : ℕ), 1 ≤ j →\n      let half := t / 2\n      let orbit : AddMonoidAlgebra ℕ ℝ × ℕ :=\n        (AddMonoidAlgebra.single half 1 + AddMonoidAlgebra.single (-half) 1, 0)\n      ∀ length : ℕ,\n        (∃ factors : List (AddMonoidAlgebra ℕ ℝ × ℕ),\n          (∀ a ∈ factors, atom a) ∧\n          factors.prod = orbit ^ (2 * j + 1) ∧ factors.length = length) ↔\n        2 ≤ length ∧ length ≤ 2 * j + 1\n",
+    "state": "preparing",
+    "target_digest": "ea3b6a1c6e3316ebc9869c478f0d9261a21277c3751fb6b85e9f618ea085b938"
+  },
+  "target_id": "proposition"
+}

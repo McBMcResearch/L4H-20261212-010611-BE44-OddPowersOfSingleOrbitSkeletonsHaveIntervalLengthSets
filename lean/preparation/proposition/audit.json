@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero fixed-point count is allowed when the constant coefficient is even. A zero formal sum is excluded even if the fixed-point count is zero.",
+      "clause": "monoid-carrier-and-product",
+      "conclusion": "Admissible pairs carry precisely the data of the nonempty reduced skeletons in Definition Two dot Four and Theorem Two dot Six.",
+      "definitions": "The additive monoid algebra supplies a finitely supported real-indexed function of natural coefficients with convolution. The pair uses a natural fixed-point count, and product multiplication is componentwise.",
+      "dependencies": "AddMonoidAlgebra over the additive real group implements the product rule for exponents. The declared product type uses the natural numbers for the second component.",
+      "hypotheses": "The admissible predicate requires a nonzero first component, symmetry, a bound by the coefficient at exponent zero and matching remainders modulo two.",
+      "nonvacuity": "The componentwise identity has constant coefficient and fixed-point count both equal to one, so the carrier is inhabited.",
+      "quantifiers": "The symmetry condition compares the coefficients at opposite exponents for every real exponent.",
+      "scope_and_credit": "The encoding and its agreement with the reduced skeleton product come from Vega Coso, Definition Two dot Four and Theorem Two dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is explicitly excluded from atoms. Admissible factors with positive fixed-point counts remain eligible in the factor test.",
+      "clause": "unit-and-atoms",
+      "conclusion": "Every two-factor decomposition in the reduced monoid has a unit factor exactly when the admissible nonunit meets this atom test.",
+      "definitions": "The identity of the ambient product is the pair of the constant-one sum and one fixed point, which is the unique reduced unit.",
+      "dependencies": "The test depends on the admissible predicate and componentwise product. Remark Two dot Seven identifies the reduced unit and Section Four defines irreducibility.",
+      "hypotheses": "The tested element itself satisfies admissibility and differs from the identity. Each decomposition under consideration has the tested element as its product.",
+      "nonvacuity": "A single two-site orbit gives an example of an atom by Vega Coso’s Proposition Four dot Three.",
+      "quantifiers": "The atom test quantifies over every pair of possible factors, requiring both factors to satisfy the admissibility predicate.",
+      "scope_and_credit": "Vega Coso formulates factorization in the entire reduced monoid. Section Seven addresses the submonoid of one fixed point in a separate item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least index one is included. The generic orbit definition admits ratio zero, while the quantified scale of this question is strictly positive.",
+      "clause": "orbit-and-quantified-power",
+      "conclusion": "The fixed orbit at half the given scale is the base of the odd power in the question, with its formal sum encoded by addition in the monoid algebra.",
+      "definitions": "The orbit factor consists of two singleton monomials with exponents at the positive and negative halves of the scale, paired with zero fixed points.",
+      "dependencies": "The orbit convention comes from Section Two and the half-scale parameter from Theorem Four dot Eighteen and Remark Four dot Twenty.",
+      "hypotheses": "The scale is strictly positive and the index is at least one, as in Theorem Four dot Eighteen and the specialization in Remark Four dot Twenty.",
+      "nonvacuity": "Scale one and index one meet the two hypotheses. The monomial exponents then give an admissible two-site orbit with zero fixed points.",
+      "quantifiers": "The two outer quantifiers range over every positive real scale and every positive natural index. Natural indices cover exactly the positive integers in the question.",
+      "scope_and_credit": "Vega Coso asks about this specific family in Section Seven, item four, first question. The subsequent questions refer to the entire monoid.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has unit product. A one-entry list would make the odd power an atom. The odd power is a reducible nonunit by Theorem Four dot Eighteen.",
+      "clause": "factorization-length",
+      "conclusion": "Such a list of the given length exists exactly when that length belongs to the length set of the specified odd power.",
+      "definitions": "The list product is the monoid product of all entries and the list length is the number of entries, with repeated factors counted with multiplicity.",
+      "dependencies": "List multiplication and length count finite atomic decompositions. Commutativity makes the choice of order immaterial for length membership.",
+      "hypotheses": "Every entry must be an atom in the full reduced monoid and the product must equal the specified odd power.",
+      "nonvacuity": "The list made solely of copies of the specified orbit is an atomic factorization by Proposition Four dot Three.",
+      "quantifiers": "For each natural candidate length the existential witness ranges over all finite lists of factors, and every entry is tested for atomicity.",
+      "scope_and_credit": "Section Four, subsection one, defines length as the number of irreducible factors. No uniqueness assertion is part of this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint lengths two and twice the index plus one are included. For index one the interval consists of exactly two and three.",
+      "clause": "exact-inclusive-interval",
+      "conclusion": "The forward implication excludes all lengths outside the interval. The reverse implication requires an actual atomic factorization for each integer inside it.",
+      "definitions": "The upper endpoint is twice the index plus one. Both weak inequalities express membership in the inclusive interval beginning at two.",
+      "dependencies": "The bounds in the paper use Proposition Four dot One, and the recorded written derivation uses the atom identity of Theorem Four dot Eighteen. Neither is an extra premise of the Lean target.",
+      "hypotheses": "The positive-index assumption makes the upper endpoint at least three. The witness side uses the same full-monoid atom test throughout.",
+      "nonvacuity": "Theorem Four dot Eighteen supplies the endpoints when the extra orbit is at half the scale. The recorded written derivation covers the intermediate lengths.",
+      "quantifiers": "For every natural length, the equivalence is evaluated at each allowed real scale and index.",
+      "scope_and_credit": "Vega Coso posed the equality and supplied the identity and endpoints. Remark Four dot Twenty reports the first three cases. The full interval uses the written derivation recorded in the implementation handoff.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b616dd3fc645cf3a447facdab05b060d23c3bbb73130e6a896325908b268d376",
+  "repository": "lean4human/L4H-20261212-010611-BE44-OddPowersOfSingleOrbitSkeletonsHaveIntervalLengthSets",
+  "reviewer_operation": "site-review-xh--IC2jMXgxTyxC3UaWGDUxq7eWh11P70mXVOg6ce4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the source carrier and product, the unit and atom test, the orbit and all positive parameters, the meaning of length membership, and both inclusions of the requested interval. The specialization at half the positive scale follows Theorem Four dot Eighteen and Remark Four dot Twenty. The subsequent interval and distance-set questions concern different scopes.",
+  "source_digest": "46b7bd66f830b70561b43ecce87f4e8287b18e19d26272096bbad37f1f3f34f6",
+  "target_id": "proposition"
+}
