@@ -24,6 +24,30 @@
           "value": "确定这族单轨道骨架的每个所问奇数次幂的全部原子分解长度。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one is included and gives lengths two and three. Ratio zero belongs to the general orbit notation. The target scale excludes zero, and the length equivalence treats zero and one as outside the interval.",
+        "correspondence": {
+          "conclusion": "There is an atomic list of a length exactly when that natural length lies between the two endpoints inclusively.",
+          "correspondence": "The monoid algebra encodes finite real-exponent sums and their convolution. The Lean factor list and its product encode length membership, and the equivalence encodes equality of the length sets.",
+          "definitions": "The nonempty reduced skeletons are the admissible symmetric formal sums paired with fixed-point counts, with componentwise product and the single reduced unit.",
+          "hypotheses": "The scale is a positive real and the index a positive integer. Factorization takes place in the full reduced monoid.",
+          "reviewer": "site-review-xh--IC2jMXgxTyxC3UaWGDUxq7eWh11P70mXVOg6ce4",
+          "scope": "The reviewed statement is the first question only. The questions about interval length sets for all elements and finiteness of the distance set have separate quantified conclusions.",
+          "source_statement": "The first question of Section Seven, item four, asks for the full interval from two to twice the index plus one for odd powers of a single-orbit skeleton at half the positive scale."
+        },
+        "dependencies": "The correspondence uses Definitions in Section Two and the factorization convention of Section Four. The existing written argument uses Theorem Four dot Eighteen and Proposition Four dot One. The Lean target itself imports Mathlib.",
+        "domains": "Real exponents and scales, natural coefficients and fixed-point counts, positive natural indices, and natural candidate lengths match the source domains.",
+        "evidence": {
+          "audit_sha256": "2331192c302cc5b7152a74b81e165990aa8aa65cae37d03736bbf170f27060f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b616dd3fc645cf3a447facdab05b060d23c3bbb73130e6a896325908b268d376"
+        },
+        "nonvacuity": "Both parameter domains are inhabited. Each allowed orbit is an atom, and the list consisting only of that orbit attains the upper endpoint.",
+        "preparer": "site-publication-01aa2374267c7fda8e26bf914844a7544ccc2d25",
+        "reviewer": "site-review-xh--IC2jMXgxTyxC3UaWGDUxq7eWh11P70mXVOg6ce4",
+        "source_sha256": "46b7bd66f830b70561b43ecce87f4e8287b18e19d26272096bbad37f1f3f34f6",
+        "target_digest": "ea3b6a1c6e3316ebc9869c478f0d9261a21277c3751fb6b85e9f618ea085b938"
+      },
       "source": {
         "authors": [
           "Juan Antonio Vega Coso"
@@ -34,7 +58,7 @@
         "revision": "01aa2374267c7fda8e26bf914844a7544ccc2d25",
         "sha256": "46b7bd66f830b70561b43ecce87f4e8287b18e19d26272096bbad37f1f3f34f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea3b6a1c6e3316ebc9869c478f0d9261a21277c3751fb6b85e9f618ea085b938"
     }
   }
